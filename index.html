@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رمضان أحلى معاكي 🌙</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@1,700&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --gold: #e2b04a; --bg: #050505; }
+        
+        body { 
+            margin: 0; padding: 0; font-family: 'Cairo', sans-serif; 
+            background: var(--bg); color: #fff; direction: rtl; overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* شاشة الدخول */
+        #password-screen { 
+            position: fixed; inset: 0; background: #000;
+            display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 10000;
+        }
+        #password-screen h2 { font-family: 'Amiri', serif; color: var(--gold); font-size: 32px; margin-bottom: 20px; }
+        #password-screen input { 
+            padding: 15px; font-size: 18px; border-radius: 50px; border: 1px solid var(--gold);
+            background: transparent; color: #fff; text-align: center; width: 250px; outline: none;
+        }
+        #password-screen button { 
+            margin-top: 20px; padding: 12px 60px; background: var(--gold);
+            border: none; border-radius: 50px; color: #000; font-weight: bold; cursor: pointer;
+        }
+
+        #content { display: none; padding-top: 60px; }
+
+        h1 { 
+            font-family: 'Amiri', serif; font-size: clamp(45px, 12vw, 75px); 
+            color: var(--gold); margin-bottom: 10px; text-shadow: 0 0 20px rgba(226, 176, 74, 0.4);
+        }
+
+        .main-quote { 
+            font-family: 'Amiri', serif; font-size: 28px; 
+            max-width: 800px; margin: 0 auto 50px; line-height: 1.6; color: #f0f0f0;
+        }
+
+        /* العداد */
+        .timer-wrap { 
+            display: flex; justify-content: center; gap: 12px; margin-bottom: 80px; flex-wrap: wrap; 
+        }
+        .timer-card { 
+            background: rgba(255, 255, 255, 0.03); border: 1px solid var(--gold);
+            min-width: 85px; padding: 15px; border-radius: 20px; backdrop-filter: blur(10px);
+        }
+        .timer-card span { display: block; font-size: 35px; font-weight: bold; color: var(--gold); }
+        .timer-card label { color: #888; font-size: 13px; }
+
+        /* الأقسام */
+        .section { 
+            padding: 80px 20px; max-width: 750px; margin: 0 auto; 
+            opacity: 0; transform: translateY(40px); transition: 1.2s all ease-out;
+        }
+        .section.show { opacity: 1; transform: translateY(0); }
+
+        .sub-quote { 
+            font-family: 'Amiri', serif; font-size: 26px; color: var(--gold); 
+            margin-bottom: 30px; line-height: 1.5;
+        }
+
+        .img-container img { 
+            width: 100%; border-radius: 25px; 
+            border: 1px solid rgba(226, 176, 74, 0.3); box-shadow: 0 15px 45px rgba(0,0,0,0.8);
+        }
+
+        .caption-gold { 
+            margin-top: 15px; font-size: 18px; color: #eee; font-weight: bold;
+            display: inline-block; border-bottom: 1.5px solid var(--gold); padding-bottom: 5px;
+        }
+
+        canvas#bg-canvas { position: fixed; top: 0; left: 0; z-index: -1; }
+
+        footer { 
+            padding: 80px 0 40px; font-family: 'Amiri', serif; 
+            font-size: 22px; color: var(--gold);
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+
+<div id="password-screen">
+    <h2>منورة الدنيا يا ست الكل 🌙</h2>
+    <input type="password" id="pw" placeholder="اكتبي الباسورد يا سكر..">
+    <button onclick="unlock()">افتحي المفاجأة</button>
+</div>
+
+<div id="content">
+    <h1>رمضان كريم 🌙</h1>
+    <div class="main-quote">"وجودك جنبي هو كل رمضان بتمنى إني أعيشه.. إنتي بركة أيامي ونور لياليّ، كل سنة وإنتي ساكنة قلبي يا أغلى ما عندي." ❤️</div>
+
+    <div class="timer-wrap">
+        <div class="timer-card"><span id="days">0</span><label>أيام</label></div>
+        <div class="timer-card"><span id="hours">0</span><label>ساعات</label></div>
+        <div class="timer-card"><span id="mins">0</span><label>دقائق</label></div>
+        <div class="timer-card"><span id="secs">0</span><label>ثواني</label></div>
+    </div>
+
+    <div class="section">
+        <div class="sub-quote">"أول رمضان ليا معاكي.. كأنه أول عيد لقلبي بجد." ✨</div>
+        <div class="img-container"><img src="https://i.ibb.co/VWYtLLnM/IMG-20260215-WA0000.jpg"></div>
+        <div class="caption-gold">كل ثانية وإنتي معايا هي رزق كبير 🤍</div>
+    </div>
+
+    <div class="section">
+        <div class="sub-quote">"إنتي الدعوة اللي كنت بتمناها دايماً في كل سجدة." 🙏</div>
+        <div class="img-container"><img src="https://i.ibb.co/nNHjnWh7/IMG-20260215-WA0001.jpg"></div>
+        <div class="caption-gold">ضحكتك هي اللي بتنورلي الدنيا ❤️</div>
+    </div>
+
+    <div class="section">
+        <div class="sub-quote">"يا رب زي ما جمعنا في الدنيا.. يجمعنا دايماً على خير وما يحرمنيش من وجودك أبداً." 🌸</div>
+        <div class="img-container"><img src="https://i.ibb.co/gGMw1yK/IMG-20260215-WA0003.jpg"></div>
+        <div class="caption-gold">الحياة بيكي بقالها طعم تاني خالص 🌸</div>
+    </div>
+
+    <div class="section">
+        <div class="sub-quote">"رمضان بيجمعنا.. وإنتي اللي مجمعة كل الفرحة في قلبي." 🌙</div>
+        <div class="img-container"><img src="https://i.ibb.co/bRddj8H2/IMG-20260208-WA0010.jpg"></div>
+        <div class="caption-gold">يا أجمل حاجة حصلت في عمري كله 🤍</div>
+    </div>
+
+    <footer>كل سنة وإنتي طيبة يا حبيبة قلبي.. "الأصلي"</footer>
+</div>
+
+<script>
+    const canvas = document.getElementById('bg-canvas');
+    const ctx = canvas.getContext('2d');
+    let dots = [];
+    function init() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    window.onresize = init; init();
+    for(let i=0; i<80; i++) dots.push({x:Math.random()*canvas.width, y:Math.random()*canvas.height, r:Math.random()*1.2, s:Math.random()*0.4});
+    function draw() {
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        ctx.fillStyle = "rgba(226, 176, 74, 0.4)";
+        dots.forEach(d => {
+            d.y -= d.s; if(d.y < 0) d.y = canvas.height;
+            ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI*2); ctx.fill();
+        });
+        requestAnimationFrame(draw);
+    }
+    draw();
+
+    function unlock() {
+        if(document.getElementById("pw").value === "rahomty") {
+            document.getElementById("password-screen").style.display = "none";
+            document.getElementById("content").style.display = "block";
+            startTimer();
+            window.addEventListener('scroll', reveal);
+            reveal();
+        } else { alert("الباسورد غلط يا قمر.. ركزي شوية 😅"); }
+    }
+
+    function startTimer() {
+        const target = new Date("February 18, 2026 04:00:00").getTime();
+        setInterval(() => {
+            const now = new Date().getTime();
+            const diff = target - now;
+            if(diff < 0) return;
+            document.getElementById("days").innerText = Math.floor(diff / (1000*60*60*24));
+            document.getElementById("hours").innerText = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+            document.getElementById("mins").innerText = Math.floor((diff % (1000*60*60)) / (1000*60));
+            document.getElementById("secs").innerText = Math.floor((diff % (1000*60)) / 1000);
+        }, 1000);
+    }
+
+    function reveal() {
+        document.querySelectorAll('.section').forEach(sec => {
+            if(sec.getBoundingClientRect().top < window.innerHeight - 100) sec.classList.add('show');
+        });
+    }
+</script>
+</body>
+</html>
